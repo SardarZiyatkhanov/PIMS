@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Komüniti — V7 Eclipse</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700;800&display=swap');
+
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+  --bg:#09090C;
+  --phone:#0F0F14;
+  --card:#16161D;
+  --surface:#1E1E28;
+  --border:rgba(255,255,255,0.07);
+  --border-strong:rgba(255,255,255,0.11);
+  --accent:#7C3AED;
+  --accent2:#06B6D4;
+  --accent-soft:rgba(124,58,237,0.1);
+  --text:#F5F5F7;
+  --mid:#9CA3AF;
+  --dim:#52525B;
+  --az:#22C55E; --az-bg:rgba(34,197,94,0.1); --az-border:rgba(34,197,94,0.25);
+  --ru:#F87171; --ru-bg:rgba(248,113,113,0.1); --ru-border:rgba(248,113,113,0.25);
+  --en:#60A5FA; --en-bg:rgba(96,165,250,0.1); --en-border:rgba(96,165,250,0.25);
+  --like:#F43F5E;
+}
+
+body{
+  background:radial-gradient(ellipse at 30% 20%, #1a0038 0%, #09090C 50%);
+  font-family:'DM Sans',system-ui,sans-serif;
+  color:var(--text);padding:48px 20px 80px;min-height:100vh;
+}
+
+/* ===== PAGE HEADER ===== */
+.page-header{text-align:center;margin-bottom:52px;}
+.v7-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  background:rgba(124,58,237,0.15);
+  border:1px solid rgba(124,58,237,0.4);
+  color:#A78BFA;font-size:10px;font-weight:700;
+  padding:5px 16px;border-radius:100px;letter-spacing:2px;
+  text-transform:uppercase;margin-bottom:14px;
+  box-shadow:0 0 20px rgba(124,58,237,0.15);
+}
+.page-title{
+  font-size:44px;font-weight:800;
+  background:linear-gradient(135deg,#F5F5F7 0%,#A78BFA 60%,#7C3AED 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  letter-spacing:-2px;margin-bottom:8px;
+}
+.page-sub{font-size:13px;color:var(--mid);}
+.feature-pills{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:14px;}
+.fp{
+  padding:4px 12px;border-radius:100px;font-size:10px;font-weight:600;
+  background:rgba(255,255,255,0.04);border:1px solid var(--border);color:var(--mid);
+}
+.fp.az{background:var(--az-bg);border-color:var(--az-border);color:var(--az);}
+.fp.ru{background:var(--ru-bg);border-color:var(--ru-border);color:var(--ru);}
+.fp.en{background:var(--en-bg);border-color:var(--en-border);color:var(--en);}
+
+/* ===== GRID ===== */
+.screens-grid{display:flex;flex-wrap:wrap;gap:40px;justify-content:center;max-width:1400px;margin:0 auto;}
+.screen-wrapper{display:flex;flex-direction:column;align-items:center;gap:12px;}
+.screen-label{
+  font-size:10px;font-weight:700;color:var(--accent);
+  text-transform:uppercase;letter-spacing:2px;opacity:0.7;
+}
+
+/* ===== PHONE ===== */
+.phone{
+  width:260px;height:560px;background:var(--phone);
+  border-radius:44px;position:relative;overflow:hidden;
+  border:1.5px solid var(--border-strong);
+  box-shadow:
+    0 0 0 1px rgba(124,58,237,0.08),
+    0 0 40px rgba(124,58,237,0.08),
+    0 32px 80px rgba(0,0,0,0.7);
+}
+.phone::before{
+  content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:80px;height:22px;background:var(--phone);
+  border-radius:0 0 14px 14px;z-index:100;
+  border-bottom:1px solid var(--border);
+}
+.sbar{
+  height:42px;display:flex;align-items:flex-end;
+  justify-content:space-between;padding:0 16px 5px;
+  font-size:9.5px;color:var(--dim);font-weight:500;position:relative;z-index:10;
+}
+.sbar-r{display:flex;gap:5px;align-items:center;color:var(--mid);}
+.sc{height:calc(100% - 42px);position:relative;overflow:hidden;background:var(--phone);}
+
+/* ===== BOTTOM NAV ===== */
+.bnav{
+  position:absolute;bottom:0;left:0;right:0;height:58px;
+  background:rgba(15,15,20,0.95);
+  backdrop-filter:blur(20px);
+  border-top:1px solid var(--border);
+  display:flex;z-index:50;
+}
+.bn{
+  flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:3px;
+  font-size:7.5px;font-weight:600;color:var(--dim);
+  text-transform:uppercase;letter-spacing:0.5px;
+}
+.bn.active{color:var(--accent);}
+.bn.active .bn-wrap{
+  background:var(--accent-soft);border-radius:12px;padding:4px 12px 2px;
+}
+.bn-wrap{padding:4px 12px 2px;}
+.bn-icon{font-size:17px;line-height:1;}
+
+/* ===== SCROLL ===== */
+.sc-inner{
+  position:absolute;top:0;left:0;right:0;bottom:58px;
+  overflow-y:auto;overflow-x:hidden;scrollbar-width:none;
+}
+.sc-inner::-webkit-scrollbar{display:none;}
+
+/* ===== SHARED ===== */
+.lang-tag{
+  display:inline-flex;align-items:center;gap:3px;
+  padding:2px 7px;border-radius:100px;
+  font-size:8px;font-weight:700;
+}
+.lang-az{background:var(--az-bg);color:var(--az);border:1px solid var(--az-border);}
+.lang-ru{background:var(--ru-bg);color:var(--ru);border:1px solid var(--ru-border);}
+.lang-en{background:var(--en-bg);color:var(--en);border:1px solid var(--en-border);}
+
+.divider{height:1px;background:var(--border);margin:0;}
+
+/* ===================================
+   SCREEN 1 — WALL
+   =================================== */
+.wall-header{
+  background:rgba(15,15,20,0.98);
+  border-bottom:1px solid var(--border);
+  padding:10px 14px 8px;position:sticky;top:0;z-index:20;
+  backdrop-filter:blur(20px);
+}
+.wall-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.wall-logo{
+  font-size:16px;font-weight:800;letter-spacing:-0.5px;
+  background:linear-gradient(135deg,#F5F5F7,#A78BFA);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.notif-btn{
+  width:28px;height:28px;border-radius:10px;
+  background:var(--accent-soft);border:1px solid rgba(124,58,237,0.25);
+  display:flex;align-items:center;justify-content:center;font-size:12px;
+  position:relative;
+}
+.notif-dot{
+  position:absolute;top:-2px;right:-2px;
+  width:8px;height:8px;border-radius:50%;
+  background:var(--like);border:1.5px solid var(--phone);
+  box-shadow:0 0 6px var(--like);
+}
+.lang-tabs{display:flex;gap:4px;}
+.lt{
+  padding:5px 11px;border-radius:100px;font-size:9.5px;font-weight:700;
+  border:1px solid var(--border);color:var(--dim);
+  display:flex;align-items:center;gap:3px;
+}
+.lt.a-az{background:var(--az-bg);border-color:var(--az-border);color:var(--az);}
+.lt.a-ru{background:var(--ru-bg);border-color:var(--ru-border);color:var(--ru);}
+
+/* Compose */
+.compose{
+  background:var(--card);margin:8px;border-radius:12px;
+  border:1px solid var(--border);padding:10px;
+  display:flex;gap:8px;align-items:center;
+}
+.comp-ava{
+  width:30px;height:30px;border-radius:50%;
+  background:linear-gradient(135deg,#4C1D95,#7C3AED);
+  border:1.5px solid rgba(124,58,237,0.3);
+  display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0;
+}
+.comp-ph{
+  flex:1;font-size:10px;color:var(--dim);
+  background:var(--surface);border-radius:8px;
+  padding:6px 10px;border:1px solid var(--border);
+}
+.comp-btn{
+  background:var(--accent);color:#fff;border-radius:8px;
+  padding:6px 10px;font-size:9px;font-weight:700;white-space:nowrap;
+  box-shadow:0 3px 10px rgba(124,58,237,0.4);
+}
+
+/* Post cards */
+.post{
+  background:var(--card);margin:0 0 1px;
+  border-bottom:1px solid var(--border);
+}
+.post-header{display:flex;align-items:flex-start;gap:8px;padding:10px 12px 6px;}
+.post-ava{
+  width:36px;height:36px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  font-size:14px;flex-shrink:0;font-weight:700;
+  border:1.5px solid var(--border);
+}
+.post-meta{flex:1;}
+.post-name{font-size:11px;font-weight:700;color:var(--text);margin-bottom:2px;}
+.post-info{display:flex;align-items:center;gap:4px;flex-wrap:wrap;}
+.post-comm{font-size:8.5px;color:var(--accent);font-weight:600;}
+.post-time{font-size:8.5px;color:var(--dim);}
+.post-sep{font-size:9px;color:var(--dim);}
+.post-more{font-size:16px;color:var(--dim);line-height:1;}
+
+.post-body{padding:0 12px 8px;}
+.post-text{font-size:11px;color:var(--text);line-height:1.55;opacity:0.9;}
+
+.post-img{
+  height:80px;margin:0 12px 8px;border-radius:10px;
+  display:flex;align-items:center;justify-content:center;font-size:24px;
+  border:1px solid var(--border);
+}
+.pi-1{background:linear-gradient(135deg,rgba(124,58,237,0.15),rgba(167,139,250,0.1));}
+.pi-2{background:linear-gradient(135deg,rgba(6,182,212,0.12),rgba(34,197,94,0.08));}
+
+.post-actions{
+  display:flex;border-top:1px solid var(--border);
+}
+.pa{
+  flex:1;display:flex;align-items:center;justify-content:center;gap:4px;
+  padding:8px 4px;font-size:9px;font-weight:600;color:var(--dim);
+  border-right:1px solid var(--border);
+}
+.pa:last-child{border-right:none;}
+.pa span{font-size:14px;}
+.pa.liked{color:var(--like);}
+.pa.saved{color:var(--accent);}
+
+/* ===================================
+   SCREEN 2 — CHATS
+   =================================== */
+.chats-header{
+  background:rgba(15,15,20,0.98);border-bottom:1px solid var(--border);
+  padding:10px 14px 8px;backdrop-filter:blur(20px);
+}
+.chats-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+.chats-title{font-size:18px;font-weight:800;color:var(--text);}
+.new-btn{
+  background:var(--accent);color:#fff;
+  padding:5px 12px;border-radius:8px;font-size:9px;font-weight:700;
+  box-shadow:0 3px 12px rgba(124,58,237,0.4);
+}
+.cat-filter{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;}
+.cat-filter::-webkit-scrollbar{display:none;}
+.cf{flex-shrink:0;padding:4px 11px;border-radius:100px;font-size:8.5px;font-weight:700;}
+.cf.active{background:var(--accent-soft);color:#A78BFA;border:1px solid rgba(124,58,237,0.3);}
+.cf.inactive{background:var(--surface);border:1px solid var(--border);color:var(--dim);}
+
+.search-dark{
+  background:var(--surface);border:1px solid var(--border);border-radius:10px;
+  padding:7px 12px;margin:8px 12px 0;font-size:10px;color:var(--dim);
+  display:flex;align-items:center;gap:6px;
+}
+.search-dark::before{content:'🔍';font-size:11px;}
+
+.section-label{
+  padding:8px 14px 4px;font-size:8px;font-weight:700;
+  text-transform:uppercase;letter-spacing:1.5px;color:var(--dim);
+}
+
+.chat-item{
+  display:flex;align-items:center;gap:10px;
+  padding:10px 14px;border-bottom:1px solid var(--border);
+  position:relative;
+}
+.chat-item.unread{background:rgba(124,58,237,0.05);}
+.chat-item.unread::before{
+  content:'';position:absolute;left:0;top:12px;bottom:12px;width:2px;
+  background:var(--accent);border-radius:0 2px 2px 0;
+}
+.chat-ava{
+  width:42px;height:42px;border-radius:14px;
+  display:flex;align-items:center;justify-content:center;font-size:17px;
+  flex-shrink:0;border:1px solid var(--border);
+}
+.chat-info{flex:1;min-width:0;}
+.chat-name{font-size:11px;font-weight:700;color:var(--text);margin-bottom:2px;display:flex;align-items:center;gap:4px;}
+.chat-preview{font-size:9px;color:var(--mid);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.chat-preview .sndr{font-weight:600;color:var(--text);}
+.chat-meta{display:flex;flex-direction:column;align-items:flex-end;gap:3px;}
+.chat-time{font-size:8px;color:var(--dim);}
+.chat-badge{
+  background:var(--accent);color:#fff;font-size:8px;font-weight:800;
+  min-width:18px;height:18px;border-radius:100px;
+  display:flex;align-items:center;justify-content:center;padding:0 4px;
+  box-shadow:0 2px 8px rgba(124,58,237,0.4);
+}
+
+/* ===================================
+   SCREEN 3 — CATEGORIES
+   =================================== */
+.cats-header{
+  background:rgba(15,15,20,0.98);border-bottom:1px solid var(--border);
+  padding:10px 14px 8px;backdrop-filter:blur(20px);
+}
+.cats-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:0;}
+.cats-title{font-size:18px;font-weight:800;color:var(--text);}
+.cats-sub{font-size:10px;color:var(--accent);font-weight:700;}
+
+.cat-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px;}
+
+.cat-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:14px;padding:12px 10px;
+  position:relative;overflow:hidden;
+  transition:all 0.2s;
+}
+.cat-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+}
+.cc1::before{background:linear-gradient(90deg,#7C3AED,#6366F1);}
+.cc2::before{background:linear-gradient(90deg,#EC4899,#F43F5E);}
+.cc3::before{background:linear-gradient(90deg,#F97316,#EAB308);}
+.cc4::before{background:linear-gradient(90deg,#10B981,#06B6D4);}
+.cc5::before{background:linear-gradient(90deg,#8B5CF6,#A78BFA);}
+.cc6::before{background:linear-gradient(90deg,#F59E0B,#FBBF24);}
+.cc7::before{background:linear-gradient(90deg,#06B6D4,#3B82F6);}
+.cc8::before{background:linear-gradient(90deg,#14B8A6,#6EE7B7);}
+
+.cat-icon{font-size:22px;margin-bottom:5px;}
+.cat-name{font-size:11px;font-weight:700;color:var(--text);margin-bottom:2px;}
+.cat-count{font-size:8.5px;color:var(--mid);}
+.cat-hot{
+  display:inline-flex;align-items:center;gap:2px;
+  background:rgba(245,158,11,0.1);border:1px solid rgba(245,158,11,0.25);
+  color:#F59E0B;font-size:7.5px;font-weight:700;
+  padding:2px 6px;border-radius:100px;margin-top:4px;
+}
+
+/* ===================================
+   SCREEN 4 — PROFILE
+   =================================== */
+.profile-cover{
+  height:100px;position:relative;
+  background:linear-gradient(135deg,#1E0057 0%,#3B0082 40%,#7C3AED 80%,#06B6D4 100%);
+  overflow:hidden;
+}
+.cover-pattern{
+  position:absolute;inset:0;opacity:0.08;
+  background:radial-gradient(circle at 20% 50%, #fff 0, transparent 40%),
+    radial-gradient(circle at 80% 20%, #fff 0, transparent 30%);
+}
+.prof-settings{
+  position:absolute;top:8px;right:10px;z-index:10;
+  width:26px;height:26px;border-radius:8px;
+  background:rgba(0,0,0,0.3);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,0.15);
+  display:flex;align-items:center;justify-content:center;font-size:11px;
+}
+.profile-ava-wrap{position:absolute;bottom:-22px;left:14px;z-index:10;}
+.profile-ava{
+  width:58px;height:58px;border-radius:18px;
+  background:linear-gradient(135deg,#4C1D95,#7C3AED);
+  border:3px solid var(--phone);
+  display:flex;align-items:center;justify-content:center;font-size:22px;
+  box-shadow:0 4px 20px rgba(124,58,237,0.4);
+}
+.prof-online{
+  position:absolute;bottom:2px;right:-2px;
+  width:13px;height:13px;border-radius:50%;
+  background:#22C55E;border:2px solid var(--phone);
+  box-shadow:0 0 8px #22C55E;
+}
+
+.profile-body{padding:28px 14px 10px;}
+.prof-name-row{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:3px;}
+.prof-name{font-size:15px;font-weight:800;color:var(--text);}
+.prof-edit-btn{
+  background:var(--accent);color:#fff;font-size:8.5px;font-weight:700;
+  padding:5px 12px;border-radius:8px;
+  box-shadow:0 3px 12px rgba(124,58,237,0.4);
+}
+.prof-handle{font-size:10px;color:var(--mid);margin-bottom:6px;display:flex;align-items:center;gap:5px;}
+.verified{
+  width:14px;height:14px;border-radius:50%;
+  background:var(--accent);font-size:8px;color:#fff;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.prof-bio{font-size:10px;color:var(--mid);line-height:1.55;margin-bottom:8px;}
+
+.prof-stats{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  background:var(--surface);border-radius:12px;border:1px solid var(--border);
+  overflow:hidden;margin-bottom:10px;
+}
+.ps-stat{padding:8px 6px;text-align:center;border-right:1px solid var(--border);}
+.ps-stat:last-child{border-right:none;}
+.ps-num{font-size:15px;font-weight:800;color:var(--text);margin-bottom:1px;}
+.ps-lbl{font-size:7.5px;color:var(--dim);text-transform:uppercase;letter-spacing:0.5px;font-weight:600;}
+
+.prof-section{
+  background:var(--card);border-radius:12px;border:1px solid var(--border);
+  padding:10px 12px;margin-bottom:8px;
+}
+.ps-label{font-size:8px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:var(--dim);margin-bottom:7px;}
+.ps-row{display:flex;align-items:center;gap:8px;margin-bottom:5px;}
+.ps-row:last-child{margin-bottom:0;}
+.ps-icon{font-size:13px;width:18px;text-align:center;}
+.ps-val{font-size:10px;color:var(--text);font-weight:600;}
+.ps-sub{font-size:8.5px;color:var(--mid);}
+
+.lang-flags{display:flex;gap:6px;flex-wrap:wrap;}
+.lang-flag{
+  display:inline-flex;align-items:center;gap:4px;
+  padding:4px 10px;border-radius:100px;font-size:9px;font-weight:700;
+}
+.lf-az{background:var(--az-bg);color:var(--az);border:1px solid var(--az-border);}
+.lf-ru{background:var(--ru-bg);color:var(--ru);border:1px solid var(--ru-border);}
+.lf-en{background:var(--en-bg);color:var(--en);border:1px solid var(--en-border);}
+
+.interests{display:flex;flex-wrap:wrap;gap:5px;}
+.interest{
+  padding:4px 10px;border-radius:100px;
+  background:var(--surface);border:1px solid var(--border);
+  font-size:9px;font-weight:600;color:var(--mid);
+}
+
+.page-footer{text-align:center;margin-top:56px;color:var(--dim);font-size:11px;}
+</style>
+</head>
+<body>
+
+<header class="page-header">
+  <div class="v7-badge">V7 Eclipse</div>
+  <h1 class="page-title">Komüniti</h1>
+  <p class="page-sub">Тёмная премиум-версия · Элегантный минимализм · Чёткая иерархия</p>
+  <div class="feature-pills">
+    <div class="fp">Стенка объявлений</div>
+    <div class="fp az">🇦🇿 Azərbaycanca</div>
+    <div class="fp ru">🇷🇺 Русский</div>
+    <div class="fp en">🇬🇧 English</div>
+    <div class="fp">Категорийные чаты</div>
+    <div class="fp">Профиль+</div>
+  </div>
+</header>
+
+<div class="screens-grid">
+
+  <!-- ===== SCREEN 1: WALL ===== -->
+  <div class="screen-wrapper">
+    <div class="screen-label">Стенка</div>
+    <div class="phone">
+      <div class="sbar">
+        <span style="font-weight:600;">9:41</span>
+        <div class="sbar-r"><span>●●●</span><span>WiFi</span><span>⚡</span></div>
+      </div>
+      <div class="sc">
+        <div class="wall-header">
+          <div class="wall-top">
+            <div class="wall-logo">Komüniti</div>
+            <div class="notif-btn">🔔<div class="notif-dot"></div></div>
+          </div>
+          <div class="lang-tabs">
+            <div class="lt" style="color:var(--mid);">Все</div>
+            <div class="lt a-az">🇦🇿 AZ</div>
+            <div class="lt" style="color:var(--mid);">🇷🇺 RU</div>
+            <div class="lt" style="color:var(--mid);">🇬🇧 EN</div>
+          </div>
+        </div>
+        <div class="sc-inner" style="top:88px;">
+          <!-- Compose -->
+          <div style="padding:8px;">
+            <div class="compose">
+              <div class="comp-ava">🧑</div>
+              <div class="comp-ph">Что нового?</div>
+              <div class="comp-btn">+ Пост</div>
+            </div>
+          </div>
+
+          <!-- Post 1 — AZ -->
+          <div class="post">
+            <div class="post-header">
+              <div class="post-ava" style="background:linear-gradient(135deg,rgba(34,197,94,0.2),rgba(34,197,94,0.1));">N</div>
+              <div class="post-meta">
+                <div class="post-name">Nigar Əliyeva</div>
+                <div class="post-info">
+                  <span class="lang-tag lang-az">🇦🇿 AZ</span>
+                  <span class="post-sep">·</span>
+                  <span class="post-comm">Skate Baku</span>
+                  <span class="post-sep">·</span>
+                  <span class="post-time">1 saat</span>
+                </div>
+              </div>
+              <div class="post-more">···</div>
+            </div>
+            <div class="post-body">
+              <p class="post-text">Bakı Bulvarında skeytboarding yoldaşı axtarıram 🛹 Hər bazar ertəsi 18:00-da. Hamıya xoş gəlmisiniz!</p>
+            </div>
+            <div class="post-img pi-1">🛹</div>
+            <div class="post-actions">
+              <div class="pa"><span>👍</span> 41</div>
+              <div class="pa"><span>💬</span> 15</div>
+              <div class="pa"><span>↗</span> Bölüş</div>
+              <div class="pa saved"><span>🔖</span></div>
+            </div>
+          </div>
+
+          <!-- Post 2 — RU -->
+          <div class="post">
+            <div class="post-header">
+              <div class="post-ava" style="background:linear-gradient(135deg,rgba(248,113,113,0.2),rgba(248,113,113,0.1));">А</div>
+              <div class="post-meta">
+                <div class="post-name">Азиз Мамедов</div>
+                <div class="post-info">
+                  <span class="lang-tag lang-ru">🇷🇺 RU</span>
+                  <span class="post-sep">·</span>
+                  <span class="post-comm">ФотоБаку</span>
+                  <span class="post-sep">·</span>
+                  <span class="post-time">3ч</span>
+                </div>
+              </div>
+              <div class="post-more">···</div>
+            </div>
+            <div class="post-body">
+              <p class="post-text">Открылась выставка в Центре Гейдара Алиева! 🎨 Современное искусство Азербайджана. Советую посетить до конца месяца.</p>
+            </div>
+            <div class="post-actions">
+              <div class="pa liked"><span>❤️</span> 67</div>
+              <div class="pa"><span>💬</span> 23</div>
+              <div class="pa"><span>↗</span> Делиться</div>
+              <div class="pa"><span>🔖</span></div>
+            </div>
+          </div>
+
+          <!-- Post 3 — EN -->
+          <div class="post">
+            <div class="post-header">
+              <div class="post-ava" style="background:linear-gradient(135deg,rgba(96,165,250,0.2),rgba(96,165,250,0.1));">K</div>
+              <div class="post-meta">
+                <div class="post-name">Kamran Babayev</div>
+                <div class="post-info">
+                  <span class="lang-tag lang-en">🇬🇧 EN</span>
+                  <span class="post-sep">·</span>
+                  <span class="post-comm">Photo Baku</span>
+                  <span class="post-sep">·</span>
+                  <span class="post-time">Yesterday</span>
+                </div>
+              </div>
+              <div class="post-more">···</div>
+            </div>
+            <div class="post-body">
+              <p class="post-text">Golden Hour photography walk through Icheri Sheher this Saturday at 19:30. Looking for 4-5 people. 📷 DM me!</p>
+            </div>
+            <div class="post-img pi-2">📷</div>
+            <div class="post-actions">
+              <div class="pa"><span>👍</span> 31</div>
+              <div class="pa"><span>💬</span> 12</div>
+              <div class="pa"><span>↗</span> Share</div>
+              <div class="pa"><span>🔖</span></div>
+            </div>
+          </div>
+
+        </div>
+        <div class="bnav">
+          <div class="bn active"><div class="bn-wrap"><div class="bn-icon">🏠</div></div>Стенка</div>
+          <div class="bn"><div class="bn-wrap"><div class="bn-icon">💬</div></div>Чаты</div>
+          <div class="bn"><div class="bn-wrap"><div class="bn-icon">🏷</div></div>Катег.</div>
+          <div class="bn"><div class="bn-wrap"><div class="bn-icon">👤</div></div>Профиль</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN 2: CHATS ===== -->
+  <div class="screen-wrapper">
+    <div class="screen-label">Чаты</div>
+    <div class="phone">
+      <div class="sbar"><span style="font-weight:600;">9:41</span><div class="sbar-r"><span>●●●</span><span>⚡</span></div></div>
+      <div class="sc">
+        <div class="chats-header">
+          <div class="chats-top">
+            <div class="chats-title">Чаты</div>
+            <div class="new-btn">+ Новый</div>
+          </div>
+        </div>
+        <div class="sc-inner" style="top:56px;">
+          <!-- Lang filter -->
+          <div style="padding:8px 12px;background:var(--phone);display:flex;gap:4px;border-bottom:1px solid var(--border);">
+            <div style="padding:4px 11px;border-radius:100px;font-size:8.5px;font-weight:700;background:var(--accent-soft);color:#A78BFA;border:1px solid rgba(124,58,237,0.3);">Все языки</div>
+            <div class="lt a-az" style="font-size:8.5px;">🇦🇿 AZ</div>
+            <div class="lt" style="font-size:8.5px;color:var(--dim);">🇷🇺 RU</div>
+            <div class="lt" style="font-size:8.5px;color:var(--dim);">🇬🇧 EN</div>
+          </div>
+
+          <div class="search-dark">Поиск по чатам...</div>
+
+          <div class="section-label">📌 Закреплённые</div>
+
+          <div class="chat-item unread">
+            <div class="chat-ava" style="background:rgba(34,197,94,0.1);">🛹</div>
+            <div class="chat-info">
+              <div class="chat-name">Skate Baku <span class="lang-tag lang-az" style="font-size:7px;">AZ</span></div>
+              <div class="chat-preview"><span class="sndr">Nigar:</span> Bazar ertəsi görüşürük! 🛹</div>
+            </div>
+            <div class="chat-meta"><div class="chat-time">14:23</div><div class="chat-badge">5</div></div>
+          </div>
+
+          <div class="chat-item unread">
+            <div class="chat-ava" style="background:rgba(248,113,113,0.1);">📸</div>
+            <div class="chat-info">
+              <div class="chat-name">ФотоБаку <span class="lang-tag lang-ru" style="font-size:7px;">RU</span></div>
+              <div class="chat-preview"><span class="sndr">Расул:</span> Новые фото готовы!</div>
+            </div>
+            <div class="chat-meta"><div class="chat-time">12:07</div><div class="chat-badge">2</div></div>
+          </div>
+
+          <div class="section-label">Все беседы</div>
+
+          <div class="chat-item">
+            <div class="chat-ava" style="background:rgba(96,165,250,0.1);">🎷</div>
+            <div class="chat-info">
+              <div class="chat-name">Jazz & Soul <span class="lang-tag lang-en" style="font-size:7px;">EN</span></div>
+              <div class="chat-preview"><span class="sndr">Nilufar:</span> New session this Friday!</div>
+            </div>
+            <div class="chat-meta"><div class="chat-time">Вчера</div></div>
+          </div>
+
+          <div class="chat-item">
+            <div class="chat-ava" style="background:rgba(124,58,237,0.1);">💼</div>
+            <div class="chat-info">
+              <div class="chat-name">IT Baku <span class="lang-tag lang-en" style="font-size:7px;">EN</span></div>
+              <div class="chat-preview"><span class="sndr">Sys:</span> Startup meetup Saturday</div>
+            </div>
+            <div class="chat-meta"><div class="chat-time">Пн</div></div>
+          </div>
+
+          <div class="chat-item">
+            <div class="chat-ava" style="background:rgba(249,115,22,0.1);">🍜</div>
+            <div class="chat-info">
+              <div class="chat-name">Гастро-клуб <span class="lang-tag lang-ru" style="font-size:7px;">RU</span></div>
+              <div class="chat-preview"><span class="sndr">Лейла:</span> Новый ресторан открылся</div>
+            </div>
+            <div class="chat-meta"><div class="chat-time">Вс</div></div>
+          </div>
+
+          <div class="chat-item">
+            <div class="chat-ava" style="background:rgba(6,182,212,0.1);">🌐</div>
+            <div class="chat-info">
+              <div class="chat-name">Dil mübadiləsi <span class="lang-tag lang-az" style="font-size:7px;">AZ</span></div>
+              <div class="chat-preview"><span class="sndr">Aytən:</span> Rus dilini öyrənirəm</div>
+            </div>
+            <div class="chat-meta"><div class="chat-time">Сб</div></div>
+          </div>
+
+        </div>
+        <div class="bnav">
+          <div class="bn"><div class="bn-wrap"><div class="bn-icon">🏠</div></div>Стенка</div>
+          <div class="bn active"><div class="bn-wrap"><div class="bn-icon">💬</div></div>Чаты</div>
+          <div class="bn"><div class="bn-wrap"><div class="bn-icon">🏷</div></div>Катег.</div>
+          <div class="bn"><div class="bn-wrap"><div class="bn-icon">👤</div></div>Профиль</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN 3: CATEGORIES ===== -->
+  <div class="screen-wrapper">
+    <div class="screen-label">Категории</div>
+    <div class="phone">
+      <div class="sbar"><span style="font-weight:600;">9:41</span><div class="sbar-r"><span>●●●</span><span>⚡</span></div></div>
+      <div class="sc">
+        <div class="cats-header">
+          <div class="cats-top">
+            <div class="cats-title">Категории</div>
+            <div class="cats-sub">Все →</div>
+          </div>
+        </div>
+        <div class="sc-inner" style="top:48px;">
+          <div class="search-dark" style="margin-top:8px;">Поиск категорий...</div>
+          <div class="section-label" style="padding-top:10px;">🔥 Популярные</div>
+          <div class="cat-grid">
+            <div class="cat-card cc1">
+              <div class="cat-icon">🛹</div>
+              <div class="cat-name">Спорт</div>
+              <div class="cat-count">847 бесед</div>
+              <div class="cat-hot">🔥 Топ</div>
+            </div>
+            <div class="cat-card cc2">
+              <div class="cat-icon">📸</div>
+              <div class="cat-name">Творчество</div>
+              <div class="cat-count">524 беседы</div>
+            </div>
+            <div class="cat-card cc3">
+              <div class="cat-icon">🍜</div>
+              <div class="cat-name">Еда</div>
+              <div class="cat-count">391 беседа</div>
+            </div>
+            <div class="cat-card cc4">
+              <div class="cat-icon">💼</div>
+              <div class="cat-name">Бизнес</div>
+              <div class="cat-count">285 бесед</div>
+            </div>
+          </div>
+          <div class="section-label" style="padding-top:10px;">📚 Все темы</div>
+          <div class="cat-grid">
+            <div class="cat-card cc5">
+              <div class="cat-icon">📚</div>
+              <div class="cat-name">Учёба</div>
+              <div class="cat-count">612 бесед</div>
+            </div>
+            <div class="cat-card cc6">
+              <div class="cat-icon">🎵</div>
+              <div class="cat-name">Музыка</div>
+              <div class="cat-count">203 беседы</div>
+            </div>
+            <div class="cat-card cc7">
+              <div class="cat-icon">🌐</div>
+              <div class="cat-name">Языки</div>
+              <div class="cat-count">178 бесед</div>
+              <div class="cat-hot" style="background:rgba(6,182,212,0.1);border-color:rgba(6,182,212,0.25);color:var(--accent2);">🆕 Новое</div>
+            </div>
+            <div class="cat-card cc8">
+              <div class="cat-icon">✈️</div>
+              <div class="cat-name">Путешествия</div>
+              <div class="cat-count">156 бесед</div>
+            </div>
+          </div>
+          <div style="height:8px;"></div>
+        </div>
+        <div class="bnav">
+          <div class="bn"><div class="bn-wrap"><div class="bn-icon">🏠</div></div>Стенка</div>
+          <div class="bn"><div class="bn-wrap"><div class="bn-icon">💬</div></div>Чаты</div>
+          <div class="bn active"><div class="bn-wrap"><div class="bn-icon">🏷</div></div>Катег.</div>
+          <div class="bn"><div class="bn-wrap"><div class="bn-icon">👤</div></div>Профиль</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== SCREEN 4: PROFILE ===== -->
+  <div class="screen-wrapper">
+    <div class="screen-label">Профиль</div>
+    <div class="phone">
+      <div class="sbar"><span style="font-weight:600;">9:41</span><div class="sbar-r"><span>●●●</span><span>⚡</span></div></div>
+      <div class="sc">
+        <div class="sc-inner" style="top:0;">
+          <div class="profile-cover">
+            <div class="cover-pattern"></div>
+            <div class="prof-settings">⚙️</div>
+            <div class="profile-ava-wrap">
+              <div class="profile-ava">🧑‍💻</div>
+              <div class="prof-online"></div>
+            </div>
+          </div>
+          <div class="profile-body">
+            <div class="prof-name-row">
+              <div>
+                <div class="prof-name">Сардар Зиятханов</div>
+              </div>
+              <div class="prof-edit-btn">Изменить</div>
+            </div>
+            <div class="prof-handle">
+              <span>@sardarziyatkhanov</span>
+              <span class="verified">✓</span>
+              <span>· Баку, AZ</span>
+            </div>
+            <p class="prof-bio">Разработчик ПО. Увлечён скейтбордингом, фотографией и джазом. Строю сообщества, объединяющие людей 🌍</p>
+            <div class="prof-stats">
+              <div class="ps-stat"><div class="ps-num">47</div><div class="ps-lbl">Постов</div></div>
+              <div class="ps-stat"><div class="ps-num">234</div><div class="ps-lbl">Подпис.</div></div>
+              <div class="ps-stat"><div class="ps-num">89</div><div class="ps-lbl">Читаю</div></div>
+            </div>
+
+            <!-- Work & Study -->
+            <div class="prof-section">
+              <div class="ps-label">Работа и учёба</div>
+              <div class="ps-row">
+                <span class="ps-icon">💼</span>
+                <div><div class="ps-val">Software Engineer</div><div class="ps-sub">TechBaku · Баку</div></div>
+              </div>
+              <div class="ps-row">
+                <span class="ps-icon">🎓</span>
+                <div><div class="ps-val">БВША (BHOS)</div><div class="ps-sub">Информационные технологии</div></div>
+              </div>
+            </div>
+
+            <!-- Languages -->
+            <div class="prof-section">
+              <div class="ps-label">Языки</div>
+              <div class="lang-flags">
+                <div class="lang-flag lf-az">🇦🇿 Azərbaycanca</div>
+                <div class="lang-flag lf-ru">🇷🇺 Русский</div>
+                <div class="lang-flag lf-en">🇬🇧 English</div>
+              </div>
+            </div>
+
+            <!-- Interests -->
+            <div class="prof-section">
+              <div class="ps-label">Интересы</div>
+              <div class="interests">
+                <div class="interest">🛹 Скейт</div>
+                <div class="interest">📸 Фото</div>
+                <div class="interest">🎷 Джаз</div>
+                <div class="interest">💻 Код</div>
+                <div class="interest">✈️ Путешествия</div>
+              </div>
+            </div>
+          </div>
+          <div style="height:8px;"></div>
+        </div>
+        <div class="bnav">
+          <div class="bn"><div class="bn-wrap"><div class="bn-icon">🏠</div></div>Стенка</div>
+          <div class="bn"><div class="bn-wrap"><div class="bn-icon">💬</div></div>Чаты</div>
+          <div class="bn"><div class="bn-wrap"><div class="bn-icon">🏷</div></div>Катег.</div>
+          <div class="bn active"><div class="bn-wrap"><div class="bn-icon">👤</div></div>Профиль</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="page-footer">
+  Komüniti · V7 Eclipse · Премиум тёмный дизайн<br>
+  <span style="font-size:10px;">localhost:3007</span>
+</div>
+
+</body>
+</html>
