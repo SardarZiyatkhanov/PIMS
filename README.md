@@ -1,4 +1,4 @@
-# Komüniti — PIMS
+# PIMS
 
 **Professional Interest-based Multilingual Social network** — профессиональная социальная сеть для жителей Баку с поддержкой трёх языков: азербайджанского, русского и английского.
 
